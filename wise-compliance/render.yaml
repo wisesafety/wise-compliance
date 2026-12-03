@@ -5,6 +5,7 @@ services:
     name: wise-compliance
     runtime: node
     region: ohio
+    rootDir: wise-compliance
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /healthz
