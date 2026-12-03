@@ -1,0 +1,23 @@
+# One-click setup for Render (render.com): New -> Blueprint -> pick this repository.
+# Paid instance (about US$7/month) is required: Render's free plan blocks sending email.
+services:
+  - type: web
+    name: wise-compliance
+    runtime: node
+    region: ohio
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_NO_WARNINGS
+        value: "1"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: wise-data
+      mountPath: /var/data
+      sizeGB: 1

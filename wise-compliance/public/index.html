@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#008081">
+<title>Wise Compliance Manager</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-trailer" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="10" rx="1.5"/><path d="M17 12h5"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="12" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+ <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+<div id="login" class="login hidden">
+  <form class="login-card" id="loginForm">
+    <img id="loginLogo" class="login-logo hidden" alt="">
+    <h1 id="loginTitle">Wise Compliance Manager</h1>
+    <p class="muted" id="loginSub">Wise Trucking Solutions</p>
+    <label>Email<input name="email" type="email" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <div class="error" id="loginErr"></div>
+    <button class="btn primary block" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img id="brandLogo" class="hidden" alt="">
+      <div><div class="brand-name" id="brandName">Wise Trucking Solutions</div><div class="brand-app" id="brandApp">Wise Compliance Manager</div></div>
+    </div>
+    <nav id="nav">
+      <a href="#/dashboard" data-r="dashboard"><svg class="ic"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+      <a href="#" id="navMyCo" data-r="mycompany" class="hidden"><svg class="ic"><use href="#i-building"/></svg><span>My Company</span></a>
+      <a href="#/companies" data-r="companies"><svg class="ic"><use href="#i-building"/></svg><span>Companies</span></a>
+      <a href="#/authority" data-r="authority"><svg class="ic"><use href="#i-folder"/></svg><span>Authority &amp; Documents</span></a>
+      <a href="#/drivers" data-r="drivers"><svg class="ic"><use href="#i-user"/></svg><span>Drivers</span></a>
+      <a href="#/trucks" data-r="trucks"><svg class="ic"><use href="#i-truck"/></svg><span>Trucks</span></a>
+      <a href="#/trailers" data-r="trailers"><svg class="ic"><use href="#i-trailer"/></svg><span>Trailers</span></a>
+      <a href="#/permits" data-r="permits"><svg class="ic"><use href="#i-file"/></svg><span>Permits &amp; Tax</span></a>
+      <a href="#/tracker" data-r="tracker"><svg class="ic"><use href="#i-clock"/></svg><span>Expiry Tracker</span></a>
+      <a href="#/renewals" data-r="renewals"><svg class="ic"><use href="#i-refresh"/></svg><span>Renewals</span></a>
+      <a href="#/reminders" data-r="reminders"><svg class="ic"><use href="#i-mail"/></svg><span>Email Reminders</span></a>
+      <a href="#/settings" data-r="settings"><svg class="ic"><use href="#i-sliders"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-foot"><span id="userName"></span> · <a href="#" id="logout">Sign out</a></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="today" id="todayLbl"></div>
+    </header>
+    <section id="view" class="view"></section>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" data-close>✕</button></div><div id="modalBody" class="modal-body"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
